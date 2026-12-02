@@ -1,0 +1,12 @@
+# 忽略 Python 运行产生的临时文件
+__pycache__/
+*.pyc
+
+# 本机的任务数据，不提交到仓库
+tasks.json
+
+# 编辑器/系统临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
