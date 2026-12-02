@@ -37,12 +37,22 @@ def cmd_add(args):
     return 0
 
 
+def cmd_list(args):
+    """list —— 列出全部任务。"""
+    tasks = load_tasks()
+    if not tasks:
+        print("还没有任务，先 add 一条吧。")
+        return 0
+    for t in tasks:
+        mark = "x" if t["done"] else " "
+        print(f"[{mark}] #{t['id']} {t['text']}")
+    return 0
 USAGE = """task-cli —— 命令行待办清单
 
 用法:
   python task-cli.py add "任务内容"     添加一条任务
+  python task-cli.py list              列出全部任务
 """
-
 
 def main():
     if len(sys.argv) < 2:
@@ -53,7 +63,8 @@ def main():
 
     if command == "add":
         return cmd_add(args)
-
+    if command == "list":
+        return cmd_list(args)
     print(f"未知命令: {command}\n")
     print(USAGE)
     return 1
